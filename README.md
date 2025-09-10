@@ -1,0 +1,5 @@
+Portfoy - Modular Monolith Finance Project
+This project aims to develop a backend system for financial portfolio management using modern software development principles and design patterns.
+
+Day 1 Report (September 10, 2025)
+On the first day of the project, the fundamental skeleton and core modules of the application were successfully created. Following modular monolith architecture principles, the user, account, and transaction modules were brought to life. Core business workflows such as user registration, account creation, and inter-account money transfers were made operational end-to-end. For security, passwords are now stored hashed with Spring Security, while for performance optimization, an in-process caching mechanism was integrated using Caffeine. Swagger (OpenAPI) was included in the project for API documentation and testing.
