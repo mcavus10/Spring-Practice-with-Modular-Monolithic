@@ -5,5 +5,6 @@ import com.mcavus.portfoy.transaction.dto.TransactionResponseDto;
 
 public interface TransactionService {
 
+
     public TransactionResponseDto performTransfer(TransactionRequestDto requestDto);
 }

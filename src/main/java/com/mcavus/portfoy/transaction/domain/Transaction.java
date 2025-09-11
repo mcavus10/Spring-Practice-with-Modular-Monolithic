@@ -27,6 +27,9 @@ public class Transaction {
     @Column(nullable = false)
     private BigDecimal amount;
 
+    @Column(nullable = false)
+    private String transferType;
+
     @Column(name = "transactionDate",nullable = false)
     private LocalDateTime transactionDate;
 }

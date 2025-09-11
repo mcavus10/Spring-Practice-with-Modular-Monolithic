@@ -60,6 +60,19 @@ public class AccountServiceImpl implements AccountService, AccountApi {
     }
 
     @Override
+    public List<AccountResponseDto> getAccountsByUserId(Long targetUserId, String requestingUsername) {
+        String targetUsername = userApi.findUsernameById(targetUserId);
+
+        if (!targetUsername.equals(requestingUsername)){
+            throw new SecurityException("User with ID " + requestingUsername + " not found.");
+        }
+        return accountRepository.findByUserId(targetUserId)
+                .stream()
+                .map(accountMapper::toResponseDto)
+                .toList();
+    }
+
+    @Override
     public void debit(Long accountId, BigDecimal amount) {
         Account account = accountRepository.findById(accountId)
                 .orElseThrow(() -> new AccountNotFoundException("Account with ID " + accountId + " not found."));

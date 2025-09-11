@@ -9,18 +9,16 @@ spring:
       hibernate:
         format_sql: true
   cache:
-    type: caffeine
+    type: redis
+  redis:
+    host: localhost
+    port: 6379
 
-springdoc:
-  swagger-ui:
-    path: /swagger-ui.html
-    display-request-duration: true
-  api-docs:
-    path: /api-docs
-  info:
-    title: Portfoy API
-    version: v1
-    description: Modüler Monolit Portföy Yönetim API Dokümantasyonu
+
+application:
+  security:
+    jwt:
+      secret-key: 971686a7c2a00a543cffd2c90ab4ba38ab119d9b1cbbee2a7e8432716a4be250
 
 ---
 spring:

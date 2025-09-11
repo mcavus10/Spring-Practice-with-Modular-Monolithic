@@ -11,6 +11,7 @@ import com.mcavus.portfoy.user.repository.UserRepository;
 import com.mcavus.portfoy.user.service.UserService;
 import org.springframework.cache.annotation.Cacheable;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +23,7 @@ public class UserServiceImpl implements UserService, UserApi {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
+    private final RedisTemplate<String, Object> redisTemplate;
 
     @Override
     @Transactional
@@ -42,15 +44,29 @@ public class UserServiceImpl implements UserService, UserApi {
 
     @Override
     @Cacheable("users")
-    public UserResponseDto getUserById(Long userId) {
-        System.out.println("Veritabanına gidiliyor -- "+ userId +"'li kullanıcı icin. ");
-        return userRepository.findById(userId)
-                .map(userMapper::toResponseDto)
-                .orElseThrow(() -> new UserNotFoundException("User with ID " + userId + " not found."));
+    public UserResponseDto getUserById(Long targetUserId, String requestingUsername) {
+        User targetUser = userRepository.findById(targetUserId)
+                .orElseThrow(() -> new UserNotFoundException("User with ID " + targetUserId + " not found."));
+
+
+        if (!targetUser.getUsername().equals(requestingUsername)) {
+            throw new SecurityException("You are not authorized to view the profile of another user.");
+        }
+
+        System.out.println("--- Veritabanına gidiliyor: Kullanıcı ID " + targetUserId + " ---");
+
+        return userMapper.toResponseDto(targetUser);
     }
 
     @Override
     public boolean userExists(Long userId) {
         return userRepository.existsById(userId);
+    }
+
+    @Override
+    public String findUsernameById(Long id) {
+        return userRepository.findById(id)
+                .map(User::getUsername)
+                .orElseThrow(() -> new UserNotFoundException("User with ID " + id + " not found."));
     }
 }
